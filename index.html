@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jagadeesh Easarapu | Full Stack Developer & AI/ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0f0f1a;
+      --bg-gradient: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+      --text: #ffffff;
+      --text-secondary: #b8b8c8;
+      --accent: #00d4ff;
+      --accent-gradient: linear-gradient(135deg, #00d4ff, #7b2ff7);
+      --accent-2: #7b2ff7;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-hover: rgba(0, 212, 255, 0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      cursor: none;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        cursor: auto;
+      }
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--accent), var(--accent-2));
+      border-radius: 3px;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes marqueeReverse {
+      0% {
+        transform: translateX(-50%);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(110%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(2deg);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 0 40px rgba(0, 212, 255, 0.6);
+      }
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes rotateReverse {
+      from {
+        transform: rotate(360deg);
+      }
+
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes blink {
+
+      0%,
+      50% {
+        opacity: 1;
+      }
+
+      51%,
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes countUp {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes preloaderFade {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes codeMove {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(10px);
+      }
+    }
+
+    @keyframes bracketPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      animation: preloaderFade 0.8s ease forwards;
+      animation-delay: 2s;
+    }
+
+    .preloader-loader {
+      width: 60px;
+      height: 60px;
+      border: 3px solid var(--card-border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: rotate 1s linear infinite;
+      margin-bottom: 30px;
+    }
+
+    .preloader-count {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 12vw;
+      color: var(--text);
+      position: absolute;
+      bottom: 10%;
+      right: 5%;
+      animation: countUp 0.1s ease forwards;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cursor-dot {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      mix-blend-mode: screen;
+      transition: transform 0.1s ease-out;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9997;
+      mix-blend-mode: screen;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    }
+
+    .cursor-dot.expanded {
+      transform: scale(2);
+      background: var(--accent-2);
+    }
+
+    .cursor-ring.expanded {
+      width: 60px;
+      height: 60px;
+      border-color: var(--accent-2);
+      box-shadow: 0 0 25px rgba(123, 47, 247, 0.5);
+    }
+
+    @media (max-width: 768px) {
+
+      .cursor-dot,
+      .cursor-ring {
+        display: none;
+      }
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(15, 15, 26, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-status {
+      padding: 8px 18px;
+      background: var(--accent-gradient);
+      border: none;
+      color: var(--bg);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-status:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        padding: 15px 20px;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-link {
+        font-size: 10px;
+      }
+
+      .nav-status {
+        display: none;
+      }
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 100px 80px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(123, 47, 247, 0.15) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+      animation: pulse 10s ease-in-out infinite;
+      animation-delay: 2s;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 700px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-avatar {
+      flex: 0 0 400px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-avatar-container {
+      position: relative;
+      width: 350px;
+      height: 350px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-avatar-ring {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      animation: rotate 20s linear infinite;
+      opacity: 0.3;
+    }
+
+    .hero-avatar-ring::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 20px var(--accent);
+    }
+
+    .hero-avatar-ring-inner {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border: 1px solid var(--accent-2);
+      border-radius: 50%;
+      animation: rotateReverse 15s linear infinite;
+      opacity: 0.5;
+    }
+
+    .hero-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+      animation: glow 4s ease-in-out infinite;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(60px, 10vw, 120px);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      overflow: hidden;
+    }
+
+    .hero-name-line {
+      display: block;
+      transform: translateY(110%);
+      opacity: 0;
+    }
+
+    .hero-name-line:nth-child(1) {
+      animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 2.3s;
+      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-name-line:nth-child(2) {
+      animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 2.45s;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-meta {
+      margin-top: 50px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+      animation-delay: 2.8s;
+    }
+
+    .hero-meta-item {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .hero-meta-item span {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-role {
+      margin-top: 25px;
+      font-family: 'DM Mono', monospace;
+      font-size: 16px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+      animation-delay: 3s;
+    }
+
+    .hero-role-text {
+      display: inline;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cursor {
+      display: inline-block;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: blink 1s infinite;
+    }
+
+    .scroll-btn {
+      position: absolute;
+      bottom: 50px;
+      right: 80px;
+      width: 120px;
+      height: 120px;
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+      animation-delay: 3.3s;
+    }
+
+    .scroll-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .scroll-btn svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .scroll-btn-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      fill: var(--text-secondary);
+      letter-spacing: 3px;
+    }
+
+    .scroll-btn-circle {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      opacity: 0.5;
+    }
+
+    .scroll-btn-arrow {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .scroll-btn-path {
+      fill: none;
+      stroke: var(--accent-2);
+      stroke-width: 1;
+      opacity: 0.5;
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 120px 40px 60px;
+      }
+
+      .hero-content {
+        max-width: 100%;
+      }
+
+      .hero-avatar {
+        flex: none;
+        margin-bottom: 40px;
+      }
+
+      .hero-avatar-container {
+        width: 280px;
+        height: 280px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .scroll-btn {
+        right: 40px;
+        bottom: 30px;
+        width: 90px;
+        height: 90px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 100px 20px 40px;
+      }
+
+      .hero-avatar-container {
+        width: 220px;
+        height: 220px;
+      }
+    }
+
+    .marquee-container {
+      overflow: hidden;
+      padding: 50px 0;
+      position: relative;
+      background: transparent;
+      width: 100%;
+      max-width: 100vw;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .marquee-bg {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18vw;
+      color: var(--text);
+      opacity: 0.04;
+      white-space: nowrap;
+      pointer-events: none;
+      width: 100%;
+    }
+
+    .marquee {
+      display: block;
+      white-space: nowrap;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      animation: marquee 35s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-content.reverse {
+      animation: marqueeReverse 35s linear infinite;
+    }
+
+    .marquee-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 6vw, 64px);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 40px;
+      padding: 0 20px;
+      white-space: nowrap;
+    }
+
+    .marquee-text .divider {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 0.6em;
+    }
+
+    .section {
+      padding: 100px 0;
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .section-inner {
+      padding-left: 80px;
+      padding-right: 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 60px 0;
+      }
+
+      .section-inner {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(50px, 10vw, 100px);
+      margin-bottom: 50px;
+      position: relative;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--accent-gradient);
+      margin-top: 20px;
+      border-radius: 2px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+    }
+
+    .about-text {
+      font-size: 18px;
+      line-height: 1.9;
+      color: var(--text-secondary);
+    }
+
+    .about-text p {
+      margin-bottom: 25px;
+    }
+
+    .about-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-card {
+      padding: 25px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .about-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+    }
+
+    .about-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .about-card-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .about-card-value {
+      font-size: 16px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .about-card-link {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .about-card-link:hover {
+      opacity: 0.8;
+      filter: brightness(1.2);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .skill-card {
+      padding: 30px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 25px 50px rgba(0, 212, 255, 0.12);
+    }
+
+    .skill-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .skill-card-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      padding: 8px 16px;
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    .skill-tag:hover {
+      background: var(--accent);
+      color: var(--bg);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+    }
+
+    .projects-list {
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto auto;
+      gap: 25px;
+      align-items: center;
+      padding: 25px 30px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .project-row::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 30px;
+      right: 30px;
+      height: 2px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: transform 0.5s ease;
+    }
+
+    .project-row:hover {
+      padding-left: 50px;
+      background: rgba(0, 212, 255, 0.05);
+      border-color: var(--card-border-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-row:hover::after {
+      transform: scaleX(1);
+    }
+
+    @media (max-width: 768px) {
+      .project-row {
+        grid-template-columns: 50px 1fr;
+        gap: 15px;
+        padding: 20px;
+      }
+
+      .project-row:hover {
+        padding-left: 30px;
+      }
+    }
+
+    .project-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      color: var(--accent);
+      opacity: 0.7;
+    }
+
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .project-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .project-tags {
+        display: none;
+      }
+    }
+
+    .project-tag {
+      padding: 5px 12px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(123, 47, 247, 0.15));
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .project-github {
+      padding: 10px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-github:hover {
+      background: var(--accent-gradient);
+      color: var(--bg);
+      border-color: transparent;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .project-github span {
+        display: none;
+      }
+    }
+
+    .experience-list {
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 40px;
+      padding: 30px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .experience-item:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 20px 45px rgba(0, 212, 255, 0.1);
+    }
+
+    .experience-item:hover::before {
+      transform: scaleX(1);
+    }
+
+    @media (max-width: 768px) {
+      .experience-item {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+    }
+
+    .experience-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 500;
+    }
+
+    .experience-content h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .experience-content h4 {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .experience-content p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .education-card {
+      padding: 35px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .education-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .education-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 212, 255, 0.1);
+    }
+
+    .education-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .education-card h3 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .education-card h4 {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .education-card .date {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .education-card .grade {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(123, 47, 247, 0.1));
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .certifications-list {
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .certification-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 30px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .certification-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .certification-item:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .certification-item:hover::before {
+      transform: scaleX(1);
+    }
+
+    .certification-info h3 {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .certification-info p {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .certification-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hackathons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .hackathon-card {
+      padding: 35px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hackathon-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .hackathon-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 212, 255, 0.1);
+    }
+
+    .hackathon-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .hackathon-card h3 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .hackathon-card h4 {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 15px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .hackathon-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .testimonial-card {
+      padding: 35px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 212, 255, 0.1);
+    }
+
+    .testimonial-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .testimonial-quote {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .testimonial-quote::before {
+      content: '"';
+      position: absolute;
+      top: -15px;
+      left: -10px;
+      font-size: 60px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'Bebas Neue', sans-serif;
+      line-height: 1;
+    }
+
+    .testimonial-author {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .blog-card {
+      padding: 30px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .blog-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .blog-card:hover {
+      border-color: var(--card-border-hover);
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 212, 255, 0.1);
+    }
+
+    .blog-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .blog-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .blog-category {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .blog-status {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    .blog-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .blog-read-time {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .contact-link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 25px;
+      background: var(--card-bg);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .contact-link-row:hover {
+      padding-left: 45px;
+      background: rgba(0, 212, 255, 0.05);
+      border-color: var(--card-border-hover);
+      transform: translateX(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-link-row:hover .contact-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .contact-link-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-link-icon {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      width: 80px;
+    }
+
+    .contact-link-value {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .contact-arrow {
+      color: var(--accent);
+      opacity: 0;
+      transform: translateX(-15px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      font-size: 22px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      padding: 40px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 18px 0;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--card-border);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px;
+      transition: all 0.4s ease;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 2px 10px rgba(0, 212, 255, 0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .submit-btn {
+      padding: 18px 40px;
+      background: var(--accent-gradient);
+      border: none;
+      color: var(--bg);
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      border-radius: 10px;
+      align-self: flex-start;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.4);
+    }
+
+    .footer {
+      padding: 50px 80px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-left {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 22px;
+      transition: all 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .footer-built {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @media (max-width: 768px) {
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+      }
+    }
+
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0.3;
+      }
+
+      50% {
+        transform: translateY(-100px) translateX(50px);
+        opacity: 0.6;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const DATA = {
+      name: "Jagadeesh Easarapu",
+      roles: ["Full Stack Developer", "AI/ML Engineer"],
+      email: "easarapujagadeesh17@gmail.com",
+      phone: "+91 82477 59279",
+      linkedin: "https://linkedin.com/in/jagadeesheasarapu",
+      github: "https://github.com/kittusensei7",
+      location: "Visakhapatnam, India",
+      bio: "B.Tech graduate in Computer Science (AI & ML, 2026) with practical exposure to full-stack development — React on the frontend and Node.js, Express.js, MongoDB, and REST APIs on the backend. Worked on real projects involving database design, API integration, ML model integration, and UI development. Not an expert yet, but someone who learns fast, communicates clearly, solves problems methodically, and takes ownership of work. Ready to join a team, contribute from day one, and grow from there.",
+      education: [
+        { title: "B.Tech — Computer Science Engineering (AI & ML)", institution: "Avanthi's Research & Technological Academy, Vizianagaram", date: "2022 – 2026", grade: "CGPA: 7.87 / 10" },
+        { title: "Intermediate — MPC", institution: "Narayana Junior College", date: "2020 – 2022", grade: "Percentage: 69%" }
+      ],
+      skills: [
+        { category: "Frontend", items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Responsive Web Design"] },
+        { category: "Backend", items: ["Node.js", "Express.js", "REST APIs", "Python"] },
+        { category: "Database", items: ["MySQL", "MongoDB", "SQL (Joins, Subqueries, CRUD, Query Optimization)"] },
+        { category: "AI/ML", items: ["Machine Learning", "Collaborative Filtering", "NLP", "Speech Recognition"] },
+        { category: "Tools", items: ["Git", "GitHub", "Docker (basics)"] },
+        { category: "Soft Skills", items: ["Problem Solving", "Communication", "Fast Learner"] }
+      ],
+      projects: [
+        { title: "Food Delivery Platform", tech: "React.js, Node.js, Express.js, MongoDB, REST API", year: "2025", github: "https://github.com/kittusensei7/Food-Delivery-App.git", tags: ["React", "Node.js", "MongoDB", "REST API"], description: "Improved DB query performance by 40% using MongoDB compound indexing, query caching, and aggregation pipelines for real-time order analytics." },
+        { title: "E-Learning Recommendation System", tech: "Python, Machine Learning, Collaborative Filtering", year: "2026", github: "https://github.com/kittusensei7/Personalized-E--Learning-Course-Recommendation-System.git", tags: ["Python", "ML", "NLP"], description: "Engineered hybrid recommendation engine combining content-based and collaborative filtering for personalized course suggestions." },
+        { title: "Heart Stroke Prediction", tech: "Python, Machine Learning, Data Analysis", year: "2025", github: "https://github.com/kittusensei7/Heart-Stroke-Prediction-.git", tags: ["Python", "ML", "Data Analysis"], description: "Built ML model to predict heart stroke risk based on patient health parameters." },
+        { title: "Team Task Manager", tech: "Full Stack, React, Node.js", year: "2025", github: "https://github.com/kittusensei7/team-task-manager.git", tags: ["React", "Node.js", "Full Stack"], description: "Built collaborative task management system for teams with task assignment and status tracking." },
+        { title: "Sylvie AI Desktop Assistant", tech: "Python, Speech Recognition, NLP, Automation", year: "2025", github: "https://github.com/kittusensei7", tags: ["Python", "NLP", "Speech"], description: "Developed voice-controlled AI desktop assistant automating system tasks." }
+      ],
+      experience: [
+        { date: "2024", role: "AI Agent Presenter & Demo Lead", company: "Tech Fest Expo | Avanthi's RTA", description: "Presented live Web UI AI Agent demo at college Tech Fest Expo." },
+        { date: "2025 – Ongoing", role: "Independent Full-Stack Developer", company: "Self-Directed Projects", description: "Designed, built, and deployed multiple production-grade full-stack apps." },
+        { date: "2022 – 2026", role: "B.Tech Student — CSE (AI & ML)", company: "Avanthi's RTA", description: "Active participant in technical events, hackathons, and project expos." }
+      ],
+      certifications: [
+        { name: "Full Stack Web Development", issuer: "freeCodeCamp.org", date: "Jun–Sep 2024" },
+        { name: "DevOps & Docker Fundamentals", issuer: "DataPro Software Institute", date: "Aug 2024" },
+        { name: "Generative AI Certification", issuer: "GeeksforGeeks", date: "2024" },
+        { name: "Data Analyst Certification", issuer: "OneRoadMap", date: "2024" }
+      ],
+      hackathons: [
+        { name: "ITyukta Hackathon", event: "JNTUGV | 2024", description: "Collaborated with cross-functional team to ideate, design, and prototype working software solution." },
+        { name: "Tech Fest Expo — AI Agent Showcase", event: "Avanthi's RTA | 2024", description: "Presented live Web UI AI Agent demo. Received recognition for innovation." }
+      ],
+      testimonials: [
+        { quote: "Jagadeesh has a rare combination of technical depth and communication clarity. He built our food delivery backend with clean architecture and delivered on time.", author: "Academic Project Guide, Avanthi's RTA" },
+        { quote: "His AI agent demo at the Tech Fest was genuinely impressive — a working product, not just a prototype.", author: "Tech Fest Judge, Industry Expert, 2024" },
+        { quote: "Working with Jagadeesh in the ITyukta hackathon showed us his ability to stay calm under pressure and ship working code.", author: "Hackathon Teammate, ITyukta 2024" }
+      ],
+      blog: [
+        { title: "How I Improved MongoDB Query Performance by 40%", category: "Backend", readTime: "5 min read" },
+        { title: "Building a Hybrid Recommendation Engine with Python", category: "AI/ML", readTime: "7 min read" },
+        { title: "From Student to Developer: What Actually Works", category: "Career", readTime: "4 min read" }
+      ]
+    };
+
+    function Preloader() {
+      const [count, setCount] = useState(100);
+      useEffect(() => {
+        const interval = setInterval(() => {
+          setCount(prev => prev <= 0 ? (clearInterval(interval), 0) : prev - 1);
+        }, 18);
+        return () => clearInterval(interval);
+      }, []);
+      return (
+        <div className="preloader">
+          <div className="preloader-loader"></div>
+          <div className="preloader-count">{count}%</div>
+        </div>
+      );
+    }
+
+    function CustomCursor() {
+      const dotRef = useRef(null);
+      const ringRef = useRef(null);
+      useEffect(() => {
+        let dotX = 0, dotY = 0, ringX = 0, ringY = 0, targetX = 0, targetY = 0, isHovering = false;
+        const handleMouseMove = (e) => { targetX = e.clientX; targetY = e.clientY; };
+        const animate = () => {
+          const speed = isHovering ? 0.03 : 0.08;
+          dotX += (targetX - dotX) * 0.2;
+          dotY += (targetY - dotY) * 0.2;
+          ringX += (targetX - ringX) * speed;
+          ringY += (targetY - ringY) * speed;
+          if (dotRef.current) dotRef.current.style.transform = `translate(${dotX - 4}px, ${dotY - 4}px)`;
+          if (ringRef.current) ringRef.current.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px)`;
+          requestAnimationFrame(animate);
+        };
+        const handleHoverStart = () => { isHovering = true; dotRef.current?.classList.add('expanded'); ringRef.current?.classList.add('expanded'); };
+        const handleHoverEnd = () => { isHovering = false; dotRef.current?.classList.remove('expanded'); ringRef.current?.classList.remove('expanded'); };
+        document.addEventListener('mousemove', handleMouseMove);
+        animate();
+        setTimeout(() => {
+          document.querySelectorAll('a, button, .project-row, .blog-card, .skill-card, .about-card, .contact-link-row, .submit-btn').forEach(el => {
+            el.addEventListener('mouseenter', handleHoverStart);
+            el.addEventListener('mouseleave', handleHoverEnd);
+          });
+        }, 2000);
+        return () => document.removeEventListener('mousemove', handleMouseMove);
+      }, []);
+      return (<><div ref={dotRef} className="cursor-dot"></div><div ref={ringRef} className="cursor-ring"></div></>);
+    }
+
+    function Particles() {
+      const particles = Array(20).fill(null).map((_, i) => ({ id: i, left: Math.random() * 100, top: Math.random() * 100, delay: Math.random() * 10, size: Math.random() * 4 + 2 }));
+      return (
+        <div className="particles">
+          {particles.map(p => <div key={p.id} className="particle" style={{ left: `${p.left}%`, top: `${p.top}%`, width: `${p.size}px`, height: `${p.size}px`, animationDelay: `${p.delay}s`, animationDuration: `${15 + Math.random() * 10}s` }} />)}
+        </div>
+      );
+    }
+
+    function TechIconLogo() {
+      return (
+        <svg className="nav-logo-icon" viewBox="0 0 40 40">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#00d4ff" />
+              <stop offset="100%" stopColor="#7b2ff7" />
+            </linearGradient>
+          </defs>
+          <path d="M10 8 L10 32" stroke="url(#logoGradient)" strokeWidth="4" strokeLinecap="round" fill="none" style={{ animation: 'bracketPulse 2s ease-in-out infinite' }} />
+          <path d="M30 8 L30 32" stroke="url(#logoGradient)" strokeWidth="4" strokeLinecap="round" fill="none" style={{ animation: 'bracketPulse 2s ease-in-out infinite', animationDelay: '0.3s' }} />
+          <path d="M15 25 L25 25" stroke="url(#logoGradient)" strokeWidth="3" strokeLinecap="round" fill="none" style={{ animation: 'codeMove 2s ease-in-out infinite' }} />
+        </svg>
+      );
+    }
+
+    function AnimatedTechAvatar() {
+      return (
+        <div className="hero-avatar-container">
+          <div className="hero-avatar-ring"></div>
+          <div className="hero-avatar-ring-inner"></div>
+          <svg className="hero-avatar-svg" viewBox="0 0 350 350">
+            <defs>
+              <linearGradient id="techBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#1a1a2e" />
+                <stop offset="100%" stopColor="#16213e" />
+              </linearGradient>
+              <linearGradient id="techAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#00d4ff" />
+                <stop offset="100%" stopColor="#7b2ff7" />
+              </linearGradient>
+              <linearGradient id="botBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#2d3a4a" />
+                <stop offset="100%" stopColor="#1a2332" />
+              </linearGradient>
+              <filter id="techGlow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <filter id="screenGlow">
+                <feGaussianBlur stdDeviation="2" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+
+            {/* Background circle */}
+            <circle cx="175" cy="175" r="165" fill="url(#techBg)" stroke="url(#techAccent)" strokeWidth="2" />
+            <circle cx="175" cy="175" r="155" fill="none" stroke="rgba(0, 212, 255, 0.1)" strokeWidth="1" strokeDasharray="3 6" />
+
+            {/* Laptop base */}
+            <path d="M80 220 L130 200 L220 200 L270 220 L280 230 L70 230 Z" fill="#1a2332" stroke="url(#techAccent)" strokeWidth="1.5" />
+
+            {/* Laptop screen */}
+            <rect x="90" y="140" width="170" height="65" rx="5" fill="#0a0a12" stroke="url(#techAccent)" strokeWidth="2" />
+
+            {/* Screen glow/content */}
+            <rect x="95" y="145" width="160" height="55" rx="3" fill="#0d1520" />
+
+            {/* Code lines on screen */}
+            <line x1="100" y1="155" x2="140" y2="155" stroke="#00d4ff" strokeWidth="2" style={{ animation: 'codeMove 2s ease-in-out infinite' }} opacity="0.9" />
+            <line x1="105" y1="165" x2="180" y2="165" stroke="#7b2ff7" strokeWidth="2" style={{ animation: 'codeMove 2.5s ease-in-out infinite', animationDelay: '0.2s' }} opacity="0.8" />
+            <line x1="100" y1="175" x2="120" y2="175" stroke="#00d4ff" strokeWidth="2" style={{ animation: 'codeMove 1.8s ease-in-out infinite', animationDelay: '0.4s' }} opacity="0.9" />
+            <line x1="110" y1="185" x2="160" y2="185" stroke="#00d4ff" strokeWidth="2" style={{ animation: 'codeMove 2.2s ease-in-out infinite', animationDelay: '0.6s' }} opacity="0.7" />
+            <line x1="115" y1="195" x2="200" y2="195" stroke="#7b2ff7" strokeWidth="2" style={{ animation: 'codeMove 2s ease-in-out infinite', animationDelay: '0.8s' }} opacity="0.8" />
+
+            {/* Bot head */}
+            <rect x="140" y="85" width="70" height="60" rx="15" fill="url(#botBody)" stroke="url(#techAccent)" strokeWidth="2" />
+
+            {/* Bot antenna */}
+            <line x1="175" y1="85" x2="175" y2="70" stroke="url(#techAccent)" strokeWidth="2" />
+            <circle cx="175" cy="65" r="5" fill="#00d4ff" filter="url(#techGlow)" style={{ animation: 'pulse 1.5s ease-in-out infinite' }} />
+
+            {/* Bot eyes */}
+            <circle cx="158" cy="110" r="8" fill="#0a0a12" stroke="#00d4ff" strokeWidth="1.5" />
+            <circle cx="158" cy="110" r="4" fill="#00d4ff" style={{ animation: 'pulse 2s ease-in-out infinite' }} />
+            <circle cx="192" cy="110" r="8" fill="#0a0a12" stroke="#00d4ff" strokeWidth="1.5" />
+            <circle cx="192" cy="110" r="4" fill="#00d4ff" style={{ animation: 'pulse 2s ease-in-out infinite', animationDelay: '0.5s' }} />
+
+            {/* Bot smile */}
+            <path d="M160 125 Q175 135 190 125" stroke="#00d4ff" strokeWidth="2" fill="none" strokeLinecap="round" />
+
+            {/* Bot ears/speakers */}
+            <rect x="135" y="100" width="8" height="20" rx="3" fill="#1a2332" stroke="url(#techAccent)" strokeWidth="1" />
+            <rect x="207" y="100" width="8" height="20" rx="3" fill="#1a2332" stroke="url(#techAccent)" strokeWidth="1" />
+
+            {/* Bot body/chest panel */}
+            <rect x="155" y="235" width="40" height="35" rx="8" fill="url(#botBody)" stroke="url(#techAccent)" strokeWidth="1.5" />
+
+            {/* Chest display */}
+            <rect x="162" y="242" width="26" height="15" rx="3" fill="#0a0a12" />
+            <text x="175" y="253" textAnchor="middle" fontFamily="monospace" fontSize="8" fill="#00d4ff">&lt;/&gt;</text>
+
+            {/* Floating particles around */}
+            <circle cx="70" cy="100" r="5" fill="#00d4ff" filter="url(#techGlow)" style={{ animation: 'bounce 2s ease-in-out infinite' }} />
+            <circle cx="280" cy="120" r="4" fill="#7b2ff7" filter="url(#techGlow)" style={{ animation: 'bounce 2.5s ease-in-out infinite', animationDelay: '0.3s' }} />
+            <circle cx="60" cy="220" r="6" fill="#00d4ff" filter="url(#techGlow)" style={{ animation: 'bounce 3s ease-in-out infinite', animationDelay: '0.6s' }} />
+            <circle cx="290" cy="200" r="5" fill="#7b2ff7" filter="url(#techGlow)" style={{ animation: 'bounce 2.2s ease-in-out infinite', animationDelay: '0.9s' }} />
+            <circle cx="85" cy="280" r="4" fill="#00d4ff" filter="url(#techGlow)" style={{ animation: 'bounce 2.8s ease-in-out infinite', animationDelay: '1.2s' }} />
+            <circle cx="265" cy="290" r="5" fill="#7b2ff7" filter="url(#techGlow)" style={{ animation: 'bounce 2s ease-in-out infinite', animationDelay: '1.5s' }} />
+
+            {/* Binary/code floating */}
+            <text x="50" y="150" fontFamily="monospace" fontSize="8" fill="#00d4ff" opacity="0.5" style={{ animation: 'codeMove 4s ease-in-out infinite' }}>01001</text>
+            <text x="280" y="170" fontFamily="monospace" fontSize="8" fill="#7b2ff7" opacity="0.5" style={{ animation: 'codeMove 3.5s ease-in-out infinite', animationDelay: '1s' }}>11010</text>
+          </svg>
+        </div>
+      );
+    }
+
+    function Nav() {
+      return (
+        <nav className="nav">
+          <a href="#" className="nav-logo">
+            <TechIconLogo />
+            <span className="nav-logo-text">JE</span>
+          </a>
+          <div className="nav-links">
+            <a href="#about" className="nav-link">About</a>
+            <a href="#skills" className="nav-link">Skills</a>
+            <a href="#projects" className="nav-link">Projects</a>
+            <a href="#contact" className="nav-link">Contact</a>
+            <span className="nav-status">Open to Work</span>
+          </div>
+        </nav>
+      );
+    }
+
+    function Hero() {
+      const [roleIndex, setRoleIndex] = useState(0);
+      const [displayText, setDisplayText] = useState('');
+      const [isDeleting, setIsDeleting] = useState(false);
+      useEffect(() => {
+        const currentRole = DATA.roles[roleIndex];
+        let timeout;
+        if (!isDeleting && displayText.length < currentRole.length) {
+          timeout = setTimeout(() => setDisplayText(currentRole.slice(0, displayText.length + 1)), 100);
+        } else if (!isDeleting && displayText.length === currentRole.length) {
+          timeout = setTimeout(() => setIsDeleting(true), 2500);
+        } else if (isDeleting && displayText.length > 0) {
+          timeout = setTimeout(() => setDisplayText(displayText.slice(0, -1)), 50);
+        } else if (isDeleting && displayText.length === 0) {
+          setIsDeleting(false);
+          setRoleIndex((prev) => (prev + 1) % DATA.roles.length);
+        }
+        return () => clearTimeout(timeout);
+      }, [displayText, isDeleting, roleIndex]);
+      const scrollToAbout = () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+      return (
+        <section className="hero">
+          <div className="hero-content">
+            <div className="hero-name">
+              <span className="hero-name-line">JAGADEESH</span>
+              <span className="hero-name-line">EASARAPU</span>
+            </div>
+            <div className="hero-meta">
+              <span className="hero-meta-item"><span>Full Stack Developer</span> | AI/ML Engineer</span>
+              <span className="hero-meta-item"><span>{DATA.location}</span></span>
+            </div>
+            <p className="hero-role">
+              <span className="hero-role-text">{displayText}</span>
+              <span className="cursor">|</span>
+            </p>
+          </div>
+          <div className="hero-avatar">
+            <AnimatedTechAvatar />
+          </div>
+          <div className="scroll-btn" onClick={scrollToAbout}>
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="55" className="scroll-btn-circle" />
+              <circle cx="60" cy="60" r="45" className="scroll-btn-path" strokeDasharray="5 3" />
+              <path d="M60 60 L60 85" className="scroll-btn-arrow" />
+              <polygon points="55,80 60,85 65,80" className="scroll-btn-arrow" />
+              <path id="scrollTextPath" d="M 60 15 A 45 45 0 0 1 105 60" fill="none" />
+              <text className="scroll-btn-text"><textPath href="#scrollTextPath" startOffset="0">SCROLL DOWN • SCROLL DOWN •</textPath></text>
+            </svg>
+          </div>
+        </section>
+      );
+    }
+
+    function Marquee({ text }) {
+      const content = text + ' • ' + text + ' • ' + text + ' • ' + text + ' • ' + text + ' • ' + text;
+      return (
+        <div className="marquee-container">
+          <div className="marquee">
+            <div className="marquee-content"><span className="marquee-text">{content}</span></div>
+            <div className="marquee-content" aria-hidden="true"><span className="marquee-text">{content}</span></div>
+          </div>
+        </div>
+      );
+    }
+
+    function useReveal() {
+      const ref = useRef(null);
+      useEffect(() => {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
+        }, { threshold: 0.1 });
+        ref.current?.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        return () => observer.disconnect();
+      }, []);
+      return ref;
+    }
+
+    function AboutSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="about" className="section" ref={sectionRef}>
+          <div className="marquee-bg">ABOUT</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">About Me</h2>
+            <div className="about-grid">
+              <div className="about-text reveal"><p>{DATA.bio}</p></div>
+              <div className="about-cards reveal">
+                <div className="about-card"><div className="about-card-label">Email</div><div className="about-card-value"><a href={`mailto:${DATA.email}`} className="about-card-link">{DATA.email}</a></div></div>
+                <div className="about-card"><div className="about-card-label">Phone</div><div className="about-card-value"><a href={`tel:${DATA.phone}`} className="about-card-link">{DATA.phone}</a></div></div>
+                <div className="about-card"><div className="about-card-label">Location</div><div className="about-card-value">{DATA.location}</div></div>
+                <div className="about-card"><div className="about-card-label">Status</div><div className="about-card-value">Open to Work</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function SkillsSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="skills" className="section" ref={sectionRef}>
+          <div className="marquee-bg">SKILLS</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">Skills</h2>
+            <div className="skills-grid">
+              {DATA.skills.map((skill, index) => (
+                <div key={index} className="skill-card reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
+                  <div className="skill-card-title">{skill.category}</div>
+                  <div className="skill-tags">{skill.items.map((item, i) => (<span key={i} className="skill-tag">{item}</span>))}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function ProjectsSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="projects" className="section" ref={sectionRef}>
+          <div className="marquee-bg">PROJECTS</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">Projects</h2>
+            <div className="projects-list">
+              {DATA.projects.map((project, index) => (
+                <div key={index} className="project-row reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
+                  <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
+                  <div className="project-info">
+                    <span className="project-title">{project.title}</span>
+                    <span className="project-meta">{project.tech} • {project.year}</span>
+                  </div>
+                  <div className="project-tags">{project.tags.map((tag, i) => (<span key={i} className="project-tag">{tag}</span>))}</div>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-github">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>
+                    <span>View</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function ExperienceSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="experience" className="section" ref={sectionRef}>
+          <div className="marquee-bg">EXPERIENCE</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">Experience</h2>
+            <div className="experience-list">
+              {DATA.experience.map((exp, index) => (
+                <div key={index} className="experience-item reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
+                  <div className="experience-date">{exp.date}</div>
+                  <div className="experience-content">
+                    <h3>{exp.role}</h3>
+                    <h4>{exp.company}</h4>
+                    <p>{exp.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function EducationSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="education" className="section" ref={sectionRef}>
+          <div className="marquee-bg">EDUCATION</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">Education</h2>
+            <div className="education-grid">
+              {DATA.education.map((edu, index) => (
+                <div key={index} className="education-card reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
+                  <h3>{edu.title}</h3>
+                  <h4>{edu.institution}</h4>
+                  <div className="date">{edu.date}</div>
+                  <div className="grade">{edu.grade}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function CertificationsSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="certifications" className="section" ref={sectionRef}>
+          <div className="marquee-bg">CERTIFICATIONS</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">Certifications</h2>
+            <div className="certifications-list">
+              {DATA.certifications.map((cert, index) => (
+                <div key={index} className="certification-item reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
+                  <div className="certification-info"><h3>{cert.name}</h3><p>{cert.issuer}</p></div>
+                  <div className="certification-date">{cert.date}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function HackathonsSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="hackathons" className="section" ref={sectionRef}>
+          <div className="marquee-bg">HACKATHONS</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">Hackathons</h2>
+            <div className="hackathons-grid">
+              {DATA.hackathons.map((hack, index) => (
+                <div key={index} className="hackathon-card reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
+                  <h3>{hack.name}</h3>
+                  <h4>{hack.event}</h4>
+                  <p>{hack.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function TestimonialsSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="testimonials" className="section" ref={sectionRef}>
+          <div className="marquee-bg">TESTIMONIALS</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">Testimonials</h2>
+            <div className="testimonials-grid">
+              {DATA.testimonials.map((test, index) => (
+                <div key={index} className="testimonial-card reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
+                  <p className="testimonial-quote">{test.quote}</p>
+                  <span className="testimonial-author">— {test.author}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function BlogSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="blog" className="section" ref={sectionRef}>
+          <div className="marquee-bg">BLOG</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">Blog</h2>
+            <div className="blog-grid">
+              {DATA.blog.map((post, index) => (
+                <div key={index} className="blog-card reveal" style={{ transitionDelay: `${index * 0.1}s` }}>
+                  <div className="blog-card-header">
+                    <span className="blog-category">{post.category}</span>
+                    <span className="blog-status">Coming Soon</span>
+                  </div>
+                  <h3>{post.title}</h3>
+                  <span className="blog-read-time">{post.readTime} read</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function ContactSection() {
+      const sectionRef = useReveal();
+      return (
+        <section id="contact" className="section" ref={sectionRef}>
+          <div className="marquee-bg">CONTACT</div>
+          <div className="section-inner">
+            <h2 className="section-title reveal">Get in Touch</h2>
+            <div className="contact-grid">
+              <div className="contact-links reveal">
+                <a href={`mailto:${DATA.email}`} className="contact-link-row"><div className="contact-link-left"><span className="contact-link-icon">Email</span><span className="contact-link-value">{DATA.email}</span></div><span className="contact-arrow">→</span></a>
+                <a href={DATA.linkedin} target="_blank" rel="noopener noreferrer" className="contact-link-row"><div className="contact-link-left"><span className="contact-link-icon">LinkedIn</span><span className="contact-link-value">linkedin.com/in/jagadeesheasarapu</span></div><span className="contact-arrow">→</span></a>
+                <a href={DATA.github} target="_blank" rel="noopener noreferrer" className="contact-link-row"><div className="contact-link-left"><span className="contact-link-icon">GitHub</span><span className="contact-link-value">github.com/kittusensei7</span></div><span className="contact-arrow">→</span></a>
+                <a href={`tel:${DATA.phone}`} className="contact-link-row"><div className="contact-link-left"><span className="contact-link-icon">Phone</span><span className="contact-link-value">{DATA.phone}</span></div><span className="contact-arrow">→</span></a>
+                <div className="contact-link-row"><div className="contact-link-left"><span className="contact-link-icon">Location</span><span className="contact-link-value">{DATA.location}</span></div></div>
+              </div>
+              <form className="contact-form reveal" style={{ transitionDelay: '0.1s' }} onSubmit={(e) => e.preventDefault()}>
+                <div className="form-group"><label>Name</label><input type="text" placeholder="Your name" /></div>
+                <div className="form-group"><label>Email</label><input type="email" placeholder="Your email" /></div>
+                <div className="form-group"><label>Message</label><textarea placeholder="Your message"></textarea></div>
+                <button type="submit" className="submit-btn">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Footer() {
+      return (
+        <footer className="footer">
+          <div className="footer-left">© 2026 Jagadeesh Easarapu. All rights reserved.</div>
+          <div className="footer-links">
+            <a href={DATA.linkedin} target="_blank" rel="noopener noreferrer" className="footer-link" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a>
+            <a href={DATA.github} target="_blank" rel="noopener noreferrer" className="footer-link" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg></a>
+          </div>
+          <div className="footer-built">Built with React</div>
+        </footer>
+      );
+    }
+
+    function App() {
+      const [loaded, setLoaded] = useState(false);
+      useEffect(() => { const timer = setTimeout(() => setLoaded(true), 3000); return () => clearTimeout(timer); }, []);
+      return (
+        <>
+          {!loaded && <Preloader />}
+          <Particles />
+          <CustomCursor />
+          <Nav />
+          <Hero />
+          <AboutSection />
+          <Marquee text="SKILLS" />
+          <SkillsSection />
+          <Marquee text="PROJECTS" />
+          <ProjectsSection />
+          <Marquee text="EXPERIENCE" />
+          <ExperienceSection />
+          <Marquee text="EDUCATION" />
+          <EducationSection />
+          <Marquee text="CERTIFICATIONS" />
+          <CertificationsSection />
+          <Marquee text="HACKATHONS" />
+          <HackathonsSection />
+          <Marquee text="TESTIMONIALS" />
+          <TestimonialsSection />
+          <Marquee text="BLOG" />
+          <BlogSection />
+          <Marquee text="CONTACT" />
+          <ContactSection />
+          <Footer />
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+
+</html>
